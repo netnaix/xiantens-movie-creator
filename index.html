@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'">
+<meta name="viewport" content="width=1024">
+<meta name="description" content="Xianten's Movie Creator by XiantenDesigns: a free home movie maker that runs in your browser.">
+<title>Untitled - Xianten's Movie Creator</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="win" id="win">
+  <div class="titlebar" id="titlebar">
+    <div class="appic">▶</div><span id="titleText">Untitled - Xianten's Movie Creator</span><span class="byline">By XiantenDesigns</span>
+    <div class="wbtns">
+      <div id="btnMin" title="Minimize">_</div><div id="btnMax" title="Maximize">□</div><div class="x" id="btnClose" title="Close">✕</div>
+    </div>
+  </div>
+
+  <div class="menubar" id="menubar"></div>
+
+  <div class="toolbar">
+    <div class="tb" data-cmd="newProject" title="New Project (Ctrl+N)">📄</div>
+    <div class="tb" data-cmd="openProject" title="Open Project (Ctrl+O)">📂</div>
+    <div class="tb" data-cmd="saveProject" title="Save Project (Ctrl+S)">💾</div>
+    <div class="tsep"></div>
+    <div class="tb" data-cmd="undo" id="tbUndo" title="Undo (Ctrl+Z)">↶</div>
+    <div class="tb" data-cmd="redo" id="tbRedo" title="Redo (Ctrl+Y)">↷</div>
+    <div class="tsep"></div>
+    <div class="tb on" data-cmd="showTasks" id="tbTasks" title="Show or hide the Movie Tasks pane">📋 Tasks</div>
+    <div class="tb" data-cmd="showCollections" id="tbCollections" title="Show or hide the Collections pane">🗂 Collections</div>
+    <select class="combo" id="collectionCombo" title="Collections"></select>
+    <div class="tb" data-cmd="collectionsUp" title="Up one level">⤴</div>
+  </div>
+
+  <div class="upper" id="upper">
+    <div class="tasks" id="leftPane">
+      <div class="paneHead"><span id="paneTitle">Movie Tasks</span><b id="paneClose" title="Close">✕</b></div>
+      <div class="taskScroll" id="taskScroll"></div>
+    </div>
+    <div class="splitter" id="leftSplit"></div>
+
+    <div class="collection" id="collectionPane">
+      <div class="colHead"><div class="t" id="colTitle">Collection: My Clips</div><span id="colHint">Drag a clip and drop it on the storyboard below.</span></div>
+      <div class="clips" id="clips" tabindex="0"></div>
+    </div>
+    <div class="splitter" id="rightSplit"></div>
+
+    <div class="monitor" id="monitor">
+      <div class="monHead" id="monHead">Timeline</div>
+      <div class="screen" id="screen">
+        <div class="stage" id="stage">
+          <video id="vidA" preload="auto"></video>
+          <video id="vidB" preload="auto"></video>
+          <img id="still" alt="">
+          <div id="card"></div>
+          <canvas id="fxCanvas"></canvas>
+          <div id="overlay"></div>
+          <div id="audioIcon">🎵</div>
+        </div>
+      </div>
+      <div class="seek" id="seek"><div class="bar"><div class="fill" id="seekFill"></div></div><div class="thumb" id="seekThumb"></div></div>
+      <div class="status"><span id="playState">Stopped</span><span id="timeText">0:00:00.00 / 0:00:00.00</span></div>
+      <div class="pbtns">
+        <div class="pb big" data-cmd="playPause" id="btnPlay" title="Play (Ctrl+W)">▶</div>
+        <div class="pb" data-cmd="stop" title="Stop (Ctrl+K)">■</div>
+        <div class="pb" data-cmd="back" title="Back (Ctrl+Alt+Left)">⏮</div>
+        <div class="pb" data-cmd="prevFrame" title="Previous Frame (Alt+Left)">◀|</div>
+        <div class="pb" data-cmd="nextFrame" title="Next Frame (Alt+Right)">|▶</div>
+        <div class="pb" data-cmd="forward" title="Forward (Ctrl+Alt+Right)">⏭</div>
+        <div class="pb" data-cmd="fullScreen" title="Full Screen (Alt+Enter)">⛶</div>
+        <div class="r">
+          <div class="sq" data-cmd="split" title="Split the clip into two clips at the current frame (Ctrl+L)">⫽</div>
+          <div class="sq" data-cmd="takePicture" title="Take Picture from Preview">📷</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hsplit" id="hSplit"></div>
+
+  <div class="lower" id="lower">
+    <div class="ltool">
+      <div class="tb" data-cmd="audioLevels" title="Set Audio Levels">🎚</div>
+      <div class="tb disabled" title="Narrate Timeline (coming in a later version)">🎤</div>
+      <div class="tsep tlonly"></div>
+      <div class="tb tlonly" data-cmd="zoomIn" title="Zoom Timeline In (Page Down)">🔍+</div>
+      <div class="tb tlonly" data-cmd="zoomOut" title="Zoom Timeline Out (Page Up)">🔍−</div>
+      <div class="tsep"></div>
+      <div class="tb" data-cmd="rewind" title="Rewind Storyboard (Ctrl+Q)">⏮</div>
+      <div class="tb" data-cmd="playTimeline" title="Play Storyboard (Ctrl+W)">▶</div>
+      <div class="tsep"></div>
+      <div class="tb showbtn" data-cmd="toggleView" id="showBtn">▦ Show Timeline</div>
+    </div>
+    <div class="sb" id="storyboard"></div>
+    <div class="tl" id="timeline">
+      <div class="tlhead">
+        <div class="gutter"></div>
+        <div class="rulerWrap" id="rulerWrap"><div class="ruler" id="ruler"></div></div>
+      </div>
+      <div class="tlbody">
+        <div class="labels" id="trackLabels"></div>
+        <div class="lanesWrap" id="lanesWrap"><div class="lanes" id="lanes"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar" id="statusbar">Ready</div>
+</div>
+
+<div id="menuLayer"></div>
+<div id="modalLayer"></div>
+
+<script src="fx.js"></script>
+<script src="util.js"></script>
+<script src="ff.js"></script>
+<script src="exportplan.js"></script>
+<script src="webexport.js"></script>
+<script src="webapi.js"></script>
+<script src="state.js"></script>
+<script src="menus.js"></script>
+<script src="fxview.js"></script>
+<script src="player.js"></script>
+<script src="board.js"></script>
+<script src="tasks.js"></script>
+<script src="wizard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

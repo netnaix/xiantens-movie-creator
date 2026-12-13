@@ -1,0 +1,33 @@
+Xianten's Movie Creator — By XiantenDesigns
+Free home movie maker. Your videos stay on your computer.
+
+This program uses the following free software. Thank you to their authors.
+
+FFmpeg — https://ffmpeg.org
+  Does the video and sound work (reading clips, effects, saving movies).
+  Desktop version: FFmpeg 6.1.1 "essentials" build by gyan.dev (https://www.gyan.dev/ffmpeg/builds/),
+    via the ffmpeg-static and ffprobe-static packages. This build is licensed under the
+    GNU General Public License version 3 (it includes the x264 encoder).
+  Web version: FFmpeg 5.1.4 compiled to WebAssembly by the ffmpeg.wasm project
+    (https://github.com/ffmpegwasm/ffmpeg.wasm), @ffmpeg/core 0.12.10, licensed under the GPL.
+  FFmpeg source code: https://ffmpeg.org/download.html  (release archives: https://ffmpeg.org/releases/)
+  ffmpeg.wasm source code: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10
+  GPL v3 text: https://www.gnu.org/licenses/gpl-3.0.html
+  FFmpeg runs as a separate program; Xianten's Movie Creator calls it but does not include
+  FFmpeg's code inside its own.
+
+x264 — https://www.videolan.org/developers/x264.html (GPL), part of the FFmpeg builds above.
+
+Electron — https://www.electronjs.org (MIT License), runs the desktop version.
+  Includes Chromium (BSD-style license) and Node.js (MIT License).
+
+Fonts used for titles in the web version (all free to share):
+  Arimo, Tinos, Cousine — SIL Open Font License 1.1 (Steve Matteson / Google)
+  Archivo Black, Anton, Comic Neue, Gelasio, Fira Sans, Open Sans — SIL Open Font License 1.1
+  DejaVu Sans — Bitstream Vera / DejaVu license (free)
+  TeX Gyre Pagella — GUST Font License (free)
+  License texts are in the fonts folder of the web version.
+
+Xianten's Movie Creator is its own program. It is not made by, endorsed by or connected
+with Microsoft. Its look is inspired by classic home movie editors; all names, icons and
+artwork in it are its own.
